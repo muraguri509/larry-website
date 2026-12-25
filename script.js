@@ -141,6 +141,21 @@ dashboardItems.forEach((item) => {
     });
 });
 
+const withdrawalForm = document.getElementById("withdrawal-form");
+const withdrawalAmount = document.getElementById("withdrawal-amount");
+const withdrawalStatus = document.getElementById("withdrawal-status");
+
+withdrawalForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const amount = Number(withdrawalAmount.value);
+    const activity = JSON.parse(localStorage.getItem(activityStorageKey) || "[]");
+    activity.unshift(`Demo withdrawal request: $${amount.toFixed(2)} (not processed) - ${new Date().toLocaleString()}`);
+    localStorage.setItem(activityStorageKey, JSON.stringify(activity));
+    renderActivity();
+    withdrawalStatus.textContent = "Demo request recorded locally. No money was transferred.";
+    withdrawalForm.reset();
+});
+
 document.getElementById("clear-activity-button").addEventListener("click", () => {
     localStorage.removeItem(activityStorageKey);
     renderActivity();
