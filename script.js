@@ -97,10 +97,12 @@ const registerDialog = document.getElementById("register");
 const closeRegister = document.getElementById("close-register");
 const registerForm = document.getElementById("register-form");
 
-registerLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    registerDialog.showModal();
-});
+if (registerLink) {
+    registerLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        registerDialog.showModal();
+    });
+}
 
 closeRegister.addEventListener("click", () => {
     registerDialog.close();
