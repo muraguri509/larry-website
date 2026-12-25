@@ -1,0 +1,400 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 12px rgba(30, 64, 175, 0.12);
+}
+
+nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1d4ed8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.account-actions {
+    display: flex;
+    gap: 12px;
+}
+
+dialog {
+    width: min(420px, calc(100% - 32px));
+    border: 0;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 16px 48px rgba(31, 41, 55, 0.28);
+}
+
+dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: 0;
+    background: transparent;
+    color: #1f2937;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#login-form {
+    display: grid;
+    gap: 12px;
+}
+
+#login-form h2 {
+    margin: 0 0 8px;
+}
+
+#login-form input,
+#register-form input,
+#register-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+}
+
+#login-form .remember-email {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#login-form .remember-email input {
+    width: auto;
+    margin: 0;
+}
+
+#login-form button[type="submit"],
+#register-form button[type="submit"] {
+    margin-top: 8px;
+    padding: 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #1d4ed8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#register-form {
+    display: grid;
+    gap: 12px;
+}
+
+#register-form h2 {
+    margin: 0 0 8px;
+}
+
+.account-demo-warning {
+    padding: 10px;
+    border-radius: 6px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.95rem;
+}
+
+body.dashboard-active header,
+body.dashboard-active #home,
+body.dashboard-active #about,
+body.dashboard-active #contact,
+body.dashboard-active #interactive,
+body.dashboard-active footer,
+body.dashboard-active dialog {
+    display: none;
+}
+
+#dashboard {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    background: #f8fafc;
+}
+
+#dashboard[hidden] {
+    display: none;
+}
+
+.dashboard-sidebar {
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: #1e3a8a;
+}
+
+.dashboard-sidebar .brand {
+    display: block;
+    margin-bottom: 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-sidebar nav {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.dashboard-item {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dashboard-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-item svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dashboard-item.logout {
+    margin-top: 32px;
+    color: #fecaca;
+}
+
+.dashboard-main {
+    min-height: 100vh;
+    padding: 48px;
+}
+
+.activity-list {
+    padding-left: 24px;
+}
+
+.activity-list li {
+    margin: 12px 0;
+}
+
+.clear-activity-button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #b91c1c;
+    color: white;
+    cursor: pointer;
+}
+
+.profile-details {
+    max-width: 520px;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12);
+}
+
+.profile-details p {
+    margin-bottom: 14px;
+}
+
+.profile-name-row {
+    margin: 8px 0 14px;
+    display: flex;
+    gap: 8px;
+}
+
+.profile-name-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.profile-name-row button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #1d4ed8;
+    color: white;
+    cursor: pointer;
+}
+
+.brand {
+    font-size: 1.25rem;
+}
+
+main,
+section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+main {
+    min-height: 70vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+#welcome-button {
+    margin: 24px auto 12px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #1d4ed8;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#welcome-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#welcome-button:hover {
+    background: #1e40af;
+}
+
+#welcome-message {
+    min-height: 24px;
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.theme-picker {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.theme-button {
+    width: 44px;
+    height: 44px;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.2);
+}
+
+.theme-button[data-theme="blue"] {
+    background: #1d4ed8;
+}
+
+.theme-button[data-theme="green"] {
+    background: #15803d;
+}
+
+.theme-button[data-theme="purple"] {
+    background: #7e22ce;
+}
+
+body.theme-green {
+    background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+}
+
+body.theme-green h1,
+body.theme-green #welcome-message,
+body.theme-green nav a {
+    color: #15803d;
+}
+
+body.theme-green #welcome-button {
+    background: #15803d;
+}
+
+body.theme-purple {
+    background: linear-gradient(135deg, #f3e8ff, #faf5ff);
+}
+
+body.theme-purple h1,
+body.theme-purple #welcome-message,
+body.theme-purple nav a {
+    color: #7e22ce;
+}
+
+body.theme-purple #welcome-button {
+    background: #7e22ce;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: #1d4ed8;
+    font-size: clamp(2rem, 8vw, 4rem);
+}
+
+p {
+    margin: 0;
+    font-size: 1.125rem;
+}
