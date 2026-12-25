@@ -230,6 +230,65 @@ body.dashboard-active dialog {
     margin: 12px 0;
 }
 
+.trading-chart {
+    max-width: 760px;
+    margin: 20px 0 28px;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12);
+}
+
+.trading-chart h2 {
+    margin: 0 0 8px;
+}
+
+.chart-disclaimer {
+    color: #92400e;
+    font-size: 0.95rem;
+}
+
+.price-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px 0;
+    overflow: visible;
+}
+
+.chart-grid line {
+    stroke: #e2e8f0;
+    stroke-width: 1;
+}
+
+.chart-labels {
+    fill: #64748b;
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+.chart-labels text:first-child,
+.chart-labels text:nth-child(2),
+.chart-labels text:nth-child(3),
+.chart-labels text:nth-child(4),
+.chart-labels text:nth-child(5) {
+    text-anchor: start;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #2563eb;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-points {
+    fill: #2563eb;
+    stroke: white;
+    stroke-width: 2;
+}
+
 .clear-activity-button {
     margin-top: 12px;
     padding: 10px 14px;
